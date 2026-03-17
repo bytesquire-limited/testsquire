@@ -1,0 +1,28 @@
+{
+  "suite": {
+    "name": "Data Setup",
+    "epic": "Setup",
+    "feature": "Test Data Setup",
+    "description": "Fetches or creates prerequisite data before the main test suite runs"
+  },
+  "testCases": [
+    {
+      "id": "DATA_SETUP_001",
+      "name": "Fetch parent resource ID",
+      "description": "Fetches an existing resource whose ID is needed as a foreign key in later tests. The extracted 'parentId' is available as {{DATA_SETUP_001.parentId}} in any test case that depends on this one.",
+      "method": "GET",
+      "endpoint": "/api/your-resource/some-lookup",
+      "queryParams": {},
+      "headers": {},
+      "body": {},
+      "expectedStatus": 200,
+      "enabled": true,
+      "tags": ["Setup"],
+      "requiredRoles": ["ROLE_ADMIN"],
+      "dependsOn": ["SETUP_ADMIN_LOGIN"],
+      "extract": {
+        "parentId": "$.id"
+      }
+    }
+  ]
+}

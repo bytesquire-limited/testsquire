@@ -1,0 +1,21 @@
+# Build output
+target/
+
+# IDE
+.idea/workspace.xml
+*.iml
+
+# Generated test artifacts (created at runtime — do not commit)
+allure-results/
+allure-report/
+logs/
+src/test/resources/swagger/
+src/test/resources/testcases/all-api-tests.json
+
+# Local config — contains credentials and environment-specific values.
+# Copy testsquire.properties.example → testsquire.properties and fill in your values.
+testsquire.properties
+
+# Data setup test cases — may contain environment-specific endpoints/IDs.
+# Copy data-setup.json.example → data-setup.json and customise.
+src/test/resources/testcases/data-setup.json

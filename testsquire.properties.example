@@ -1,0 +1,98 @@
+# =============================================================================
+# Testsquire Configuration — EXAMPLE
+# =============================================================================
+# Copy this file to testsquire.properties in your project root and fill in
+# values for your application. testsquire.properties is git-ignored so your
+# credentials are never committed.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Swagger / OpenAPI
+# -----------------------------------------------------------------------------
+# URL to download the live swagger spec from
+swagger.url=http://localhost:8080/v3/api-docs
+
+# Local path to save the downloaded swagger file (relative to CWD)
+swagger.output=src/test/resources/swagger/swagger.json
+
+# Set to true to skip re-downloading the swagger and use the existing file.
+swagger.skip-download=false
+
+# -----------------------------------------------------------------------------
+# Test Suite Output
+# -----------------------------------------------------------------------------
+# Path to write the generated test suite JSON (relative to CWD)
+suite.output=src/test/resources/testcases/all-api-tests.json
+
+# Suite metadata (written into the generated JSON)
+suite.name=API Tests
+suite.epic=API
+suite.feature=API Management
+suite.description=Auto-generated API test suite
+
+# -----------------------------------------------------------------------------
+# Test Filtering
+# -----------------------------------------------------------------------------
+# Comma-separated list of OpenAPI tags to include (leave empty to include all).
+# Use the exact tag names from your swagger spec.
+# test.tags=Users, Products, Orders
+
+# Comma-separated endpoint paths to skip during generation (never included).
+# disabled.endpoints=/internal/health, /debug/reset
+
+# -----------------------------------------------------------------------------
+# Test Execution
+# -----------------------------------------------------------------------------
+# Stop the entire suite on the first failure (default: false = run all)
+test.failFast=false
+
+# Skip specific endpoints at runtime — they are marked ABORTED in the report.
+# Format: METHOD /path/template  (comma-separated)
+# test.skip=DELETE /api/users/{id}, POST /api/admin/dangerous-action
+
+# Known failing tests — run but won't trigger fail-fast.
+# Format: METHOD /path/template  (comma-separated)
+# test.knownIssues=GET /api/flaky-endpoint
+
+# -----------------------------------------------------------------------------
+# Role Setup
+# -----------------------------------------------------------------------------
+# Comma-separated roles (least → most privileged).
+# For each role, Testsquire auto-generates register + login test cases.
+# AuthInjector reads swagger security scopes and injects the correct token.
+#
+# test.roles=USER,ADMIN
+#
+# Default endpoints (override if your app uses different paths):
+# role.register.endpoint=/users/register
+# role.login.endpoint=/users/login
+#
+# Per-role credentials:
+#   role.<ROLE>.password            password for register + login
+#   role.<ROLE>.self.register       true (default) = auto-register via API
+#                                   false = pre-seeded user, only login generated
+#   role.<ROLE>.email               required when self.register=false
+#
+test.roles=USER,ADMIN
+
+role.USER.password=TestUser123!
+
+role.ADMIN.self.register=false
+role.ADMIN.email=admin@example.com
+role.ADMIN.password=changeme
+
+# -----------------------------------------------------------------------------
+# Data Setup Test Cases
+# -----------------------------------------------------------------------------
+# Path to a JSON file with manually-authored test cases that run before the
+# generated swagger suite. Use these to fetch or create prerequisite data.
+#
+# Variables extracted in setup TCs are available in main tests as:
+#   {{DATA_SETUP_<id>.<fieldName>}}
+#
+# Convention: prefix IDs with "DATA_SETUP_" (e.g. "DATA_SETUP_001").
+#
+# Copy src/test/resources/testcases/data-setup.json.example → data-setup.json
+# and customise for your application.
+#
+setup.testcases.file=src/test/resources/testcases/data-setup.json
